@@ -244,6 +244,12 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
 #tentang .vis p{color:#fff;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.25);}
 #scVisi .lab{background:#E9DDB5;color:#002a4d;border-color:#E9DDB5;}
 #scVisi .big{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.3);}
+/* kilau logo */
+.brand-logo{position:relative;display:block;flex:none;}
+.brand-logo .shine{display:none;position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 58%);background-size:250% 100%;background-repeat:no-repeat;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:100% 100%;mask-size:100% 100%;animation:markSweep 4.5s ease-in-out infinite;}
+.brand-logo.ok .shine{display:block;}
+@keyframes markSweep{0%{background-position:140% 0;}45%,100%{background-position:-40% 0;}}
+@media(prefers-reduced-motion:reduce){.brand-logo .shine{display:none!important;}}
 </style>
 </head>
 <body translate="no">
@@ -251,7 +257,7 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
 <nav id="navbar">
   <div class="nb">
     <a href="#beranda" class="brand">
-      <img data-logo alt="Logo Andalan Talenta Nexa">
+      <span class="brand-logo"><img data-logo alt="Logo Andalan Talenta Nexa"><span class="shine"></span></span>
       <span class="brand-text"><b>Andalan Talenta Nexa</b><span data-t="brandSub">LPK Bahasa Jepang</span></span>
     </a>
     <div class="links" id="navLinks">
@@ -451,6 +457,11 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
 var LOGO_N = "images/LOGO%20NEXA-NO%20BACKGROUND.png";
 document.querySelectorAll("[data-logo]").forEach(function(i){ i.src = LOGO_N; });
 document.querySelectorAll("[data-logo-svg]").forEach(function(i){ i.setAttribute("href", LOGO_N); });
+(function(){
+  var bl=document.querySelector(".brand-logo"), sh=bl&&bl.querySelector(".shine");
+  if(!sh||!(window.CSS&&(CSS.supports("mask-image","url(x)")||CSS.supports("-webkit-mask-image","url(x)")))) return;
+  var u='url("'+LOGO_N+'")'; sh.style.webkitMaskImage=u; sh.style.maskImage=u; bl.classList.add("ok");
+})();
 
 /* NAVBAR */
 function toggleNav(){
