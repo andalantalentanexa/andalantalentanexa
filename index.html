@@ -250,6 +250,7 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
 .brand-logo.ok .shine{display:block;}
 @keyframes markSweep{0%{background-position:140% 0;}45%,100%{background-position:-40% 0;}}
 @media(prefers-reduced-motion:reduce){.brand-logo .shine{display:none!important;}}
+#vSound .on{display:none;}#vSound[aria-pressed="true"] .on{display:block;}#vSound[aria-pressed="true"] .off{display:none;}
 </style>
 </head>
 <body translate="no">
@@ -359,6 +360,7 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
     <div class="ctl">
       <button class="pp2" id="vPlay" type="button" aria-label="Putar / jeda"><svg class="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
       <div class="segs" id="segs"></div>
+      <button class="pp2" id="vSound" type="button" aria-label="Suara" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z"/><g class="on"><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g><g class="off"><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g></svg></button>
     </div>
   </div>
 </section>
@@ -622,21 +624,69 @@ document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener
 /* ===== VIDEO VISI MISI ===== */
 (function(){
   var st=document.getElementById("stage"); if(!st) return;
-  var sc=[].slice.call(st.querySelectorAll(".sc")), sg=document.getElementById("segs"), cur=-1, userPaused=false, inView=false;
-  sc.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="seg";b.setAttribute("aria-label","Adegan "+(i+1));b.innerHTML="<i></i>";b.onclick=function(){go(i);};sg.appendChild(b);});
+  var sc=[].slice.call(st.querySelectorAll(".sc")), sg=document.getElementById("segs"), btnS=document.getElementById("vSound");
+  var D=[5,11,10,10,10,6], cur=-1, userPaused=false, inView=false, snd=false, ac, master, pad=[], tm;
+  sc.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="seg";b.setAttribute("aria-label","Adegan "+(i+1));b.innerHTML="<i></i>";b.firstChild.style.animationDuration=D[i]+"s";b.onclick=function(){go(i);};sg.appendChild(b);});
   var segs=[].slice.call(sg.children);
+  /* suara */
+  var CH=[[220,277.18,329.63],[246.94,293.66,369.99],[220,261.63,329.63],[196,246.94,293.66],[220,277.18,329.63],[261.63,329.63,392]];
+  function initAudio(){ if(ac) return; ac=new (window.AudioContext||window.webkitAudioContext)(); master=ac.createGain(); master.gain.value=.5; master.connect(ac.destination); }
+  function chord(i){
+    var t=ac.currentTime;
+    pad.forEach(function(p){p.g.gain.cancelScheduledValues(t);p.g.gain.setValueAtTime(p.g.gain.value,t);p.g.gain.linearRampToValueAtTime(0,t+1.5);p.o.forEach(function(o){o.stop(t+1.6);});});
+    var g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.06,t+1.5); g.connect(master);
+    var f=CH[i%CH.length], fr=f.concat([f[0]/2]);
+    var os=fr.map(function(x){var o=ac.createOscillator();o.type=i%2?"triangle":"sine";o.frequency.value=x;o.detune.value=(Math.random()-.5)*8;o.connect(g);o.start(t);return o;});
+    pad=[{g:g,o:os}];
+  }
+  function whoosh(){
+    var t=ac.currentTime, n=ac.sampleRate, b=ac.createBuffer(1,n,n), d=b.getChannelData(0);
+    for(var k=0;k<n;k++) d[k]=Math.random()*2-1;
+    var s=ac.createBufferSource(); s.buffer=b;
+    var f=ac.createBiquadFilter(); f.type="bandpass"; f.Q.value=1.2; f.frequency.setValueAtTime(300,t); f.frequency.exponentialRampToValueAtTime(3500,t+.8);
+    var g=ac.createGain(); g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.3,t+.35); g.gain.linearRampToValueAtTime(0,t+.9);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+1);
+  }
+  function textOf(el){
+    var q=function(c){return el.querySelector(c);}, p=[];
+    if(q(".lab")) p.push(q(".lab").textContent);
+    if(q(".num")) p.push(+q(".num").textContent);
+    if(q(".ttl")) p.push(q(".ttl").textContent);
+    if(q(".big")) p.push(q(".big").textContent);
+    return p.join(". ");
+  }
+  function speak(i){
+    clearTimeout(tm); if(!window.speechSynthesis) return; speechSynthesis.cancel();
+    tm=setTimeout(function(){
+      var ja=document.documentElement.lang==="ja", u=new SpeechSynthesisUtterance(textOf(sc[i]));
+      u.lang=ja?"ja-JP":"id-ID"; u.rate=.95;
+      var v=speechSynthesis.getVoices().filter(function(x){return x.lang.toLowerCase().indexOf(ja?"ja":"id")===0;})[0]; if(v) u.voice=v;
+      speechSynthesis.speak(u);
+    },900);
+  }
   function go(i){
     if(cur>=0){var p=sc[cur];p.classList.remove("on");p.classList.add("out");setTimeout(function(){p.classList.remove("out");},1000);}
     cur=i;sc[i].classList.remove("out");sc[i].classList.remove("on");void sc[i].offsetWidth;sc[i].classList.add("on");
     segs.forEach(function(s,k){s.classList.remove("on");s.classList.toggle("done",k<i);});
     void sg.offsetWidth;segs[i].classList.add("on");
+    if(snd){chord(i);whoosh();speak(i);}
   }
-  function sync(){st.classList.toggle("paused",userPaused||!inView);}
+  function sync(){
+    var p=userPaused||!inView; st.classList.toggle("paused",p);
+    if(snd){ if(ac) p?ac.suspend():ac.resume(); if(window.speechSynthesis) p?speechSynthesis.pause():speechSynthesis.resume(); }
+  }
+  btnS.onclick=function(){
+    snd=!snd; btnS.setAttribute("aria-pressed",snd?"true":"false");
+    if(snd){initAudio();ac.resume();chord(cur);whoosh();speak(cur);}
+    else{ if(ac)ac.suspend(); clearTimeout(tm); if(window.speechSynthesis)speechSynthesis.cancel(); }
+    sync();
+  };
   sg.addEventListener("animationend",function(e){if(e.animationName==="fill") go((cur+1)%sc.length);});
   document.getElementById("vPlay").onclick=function(){userPaused=!userPaused;sync();};
   if("IntersectionObserver" in window){new IntersectionObserver(function(es){inView=es[0].isIntersecting;sync();},{threshold:.35}).observe(st);}else{inView=true;sync();}
   go(0);
 })();
 </script>
+
 </body>
 </html>
