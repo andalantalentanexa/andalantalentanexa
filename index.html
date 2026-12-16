@@ -251,6 +251,59 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
 @keyframes markSweep{0%{background-position:140% 0;}45%,100%{background-position:-40% 0;}}
 @media(prefers-reduced-motion:reduce){.brand-logo .shine{display:none!important;}}
 #vSound .on{display:none;}#vSound[aria-pressed="true"] .on{display:block;}#vSound[aria-pressed="true"] .off{display:none;}
+/* BIAYA */
+.fee{border-top:2px solid var(--ink);}
+.feeRow{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);}
+.feeRow h3{font-size:1.3rem;font-weight:800;margin-bottom:4px;}
+.feeRow p{color:var(--soft);max-width:520px;}
+.fp{text-align:right;}
+.fp small{display:block;font-size:.78rem;font-weight:700;color:var(--soft);}
+.fp b{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;color:var(--sea);line-height:1.2;white-space:nowrap;}
+.fp a{font-weight:800;font-size:1.1rem;color:var(--sea);text-decoration:none;border-bottom:2px solid var(--sea);}
+@media(max-width:700px){.feeRow{grid-template-columns:1fr;}.fp{text-align:left;}}
+/* BROSUR BIAYA */
+.brochure{display:grid;grid-template-columns:repeat(3,1fr);border-radius:24px;overflow:hidden;box-shadow:0 18px 40px rgba(0,42,77,.18);}
+.bp{position:relative;display:flex;flex-direction:column;padding:34px 32px 30px;overflow:hidden;min-height:480px;}
+.bp + .bp{border-left:2px dashed rgba(127,150,165,.7);}
+.bp::after{content:"";position:absolute;top:0;bottom:0;left:0;width:16px;background:linear-gradient(90deg,rgba(0,0,0,.14),transparent);pointer-events:none;}
+.bp:first-child::after{display:none;}
+.b1{background:#002a4d;color:#fff;}.b2{background:#1f677f;color:#fff;}.b3{background:#e6f2f6;color:#002a4d;}
+.bk{position:absolute;right:-6px;top:-18px;font-weight:800;font-size:9rem;line-height:1;color:transparent;-webkit-text-stroke:2px currentColor;opacity:.14;pointer-events:none;}
+.bn{align-self:flex-start;font-weight:800;font-size:.78rem;padding:4px 14px;border-radius:999px;background:#E9DDB5;color:#002a4d;margin-bottom:16px;position:relative;}
+.bp h3{font-size:1.55rem;font-weight:800;line-height:1.25;margin-bottom:8px;position:relative;}
+.bp p{font-size:.94rem;opacity:.85;margin-bottom:16px;position:relative;}
+.bl{list-style:none;margin-bottom:26px;position:relative;}
+.bl li{position:relative;padding:8px 0 8px 28px;font-size:.92rem;font-weight:700;border-top:1px solid currentColor;border-top-color:rgba(127,150,165,.45);}
+.bl li::before{content:"";position:absolute;left:3px;top:.95em;width:11px;height:6px;border-left:2.5px solid #E9DDB5;border-bottom:2.5px solid #E9DDB5;transform:rotate(-45deg);}
+.b3 .bl li::before{border-color:#1f677f;}
+.bt{margin-top:auto;margin-left:-32px;padding:12px 44px 12px 32px;background:#E9DDB5;color:#002a4d;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 50%,calc(100% - 26px) 100%,0 100%);width:calc(100% + 32px - 20px);position:relative;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));}
+.bt small{display:block;font-size:.72rem;font-weight:800;opacity:.7;}
+.bt b{display:block;font-size:clamp(1.7rem,3vw,2.2rem);font-weight:800;line-height:1.15;white-space:nowrap;}
+.bt b i{font-style:normal;font-size:.95rem;margin-right:4px;}
+.bt a{font-weight:800;font-size:1.25rem;text-decoration:none;color:#002a4d;display:block;line-height:1.5;}
+.bb{margin-top:18px;text-align:center;text-decoration:none;font-weight:700;font-size:.92rem;padding:12px;border-radius:999px;border:1.5px solid currentColor;position:relative;}
+.bb:hover{background:#fff;color:#002a4d;}
+.b3 .bb:hover{background:#002a4d;color:#fff;}
+@media(max-width:860px){.brochure{grid-template-columns:1fr;}.bp{min-height:0;}.bp + .bp{border-left:0;border-top:2px dashed rgba(127,150,165,.7);}.bp::after{display:none;}}
+/* stiker harga bulat terkelupas */
+.bub{align-self:flex-start;position:relative;width:146px;height:146px;display:grid;align-content:center;justify-items:center;text-align:center;color:#fff;margin:0 0 24px 4px;padding:0;background:none;border-radius:0;box-shadow:none;transform:rotate(-8deg);filter:drop-shadow(0 8px 8px rgba(0,0,0,.35));z-index:1;}
+.bub::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0273f,#c80019 70%);border:3px dashed rgba(255,255,255,.55);background-clip:padding-box;-webkit-mask:linear-gradient(135deg,#000 0 82%,transparent 82.2%);mask:linear-gradient(135deg,#000 0 82%,transparent 82.2%);}
+.bub::after{content:"";position:absolute;left:64%;top:64%;width:36%;height:36%;clip-path:polygon(100% 0,0 100%,0 0);background:linear-gradient(135deg,#f7f7f7 10%,#b9c1c8 100%);border:0;}
+.bub small,.bub b{position:relative;z-index:1;}
+.bub small{display:block;font-size:.7rem;font-weight:800;line-height:1.3;opacity:.95;}
+.bub b{display:block;font-size:1.3rem;font-weight:800;line-height:1.15;white-space:nowrap;}
+.bub b i{display:block;font-style:normal;font-size:.8rem;margin:0;font-weight:700;}
+.bl{margin-bottom:22px!important;}
+.bb{margin-top:auto!important;}
+.bub{align-self:flex-end!important;margin:-8px 2px 8px 0!important;transform:rotate(8deg)!important;}
+.bub::before{-webkit-mask:linear-gradient(135deg,#000 0 91%,transparent 91.2%)!important;mask:linear-gradient(135deg,#000 0 91%,transparent 91.2%)!important;}
+.bub::after{left:82%!important;top:82%!important;width:18%!important;height:18%!important;}
+.bub{transform:rotate(3deg)!important;}
+/* stiker harga v2 (SVG) */
+.bub{transform:none!important;width:140px!important;height:140px!important;}
+.bub::before{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.8%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f23048%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23bf0018%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22f%22%20x1%3D%221%22%20y1%3D%221%22%20x2%3D%220%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c3cbd2%22%2F%3E%3C%2FlinearGradient%3E%3Cfilter%20id%3D%22b%22%3E%3CfeGaussianBlur%20stdDeviation%3D%221.6%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M95.87%2064.13A48%2048%200%201%200%2064.13%2095.87Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2241%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.55%22%20stroke-width%3D%221.2%22%20stroke-dasharray%3D%223%202.4%22%2F%3E%3Cpath%20d%3D%22M95.87%2064.13Q72.12%2072.12%2064.13%2095.87Z%22%20fill%3D%22%23000%22%20opacity%3D%22.35%22%20filter%3D%22url%28%23b%29%22%20transform%3D%22translate%28-2.5%20-2.5%29%22%2F%3E%3Cpath%20d%3D%22M95.87%2064.13Q72.12%2072.12%2064.13%2095.87Z%22%20fill%3D%22url%28%23f%29%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;-webkit-mask:none!important;mask:none!important;}
+.bub::after{display:none!important;}
+.bub{padding-bottom:6px!important;padding-right:4px!important;}.bub b{font-size:1.08rem!important;}.bub small{font-size:.66rem!important;}
 </style>
 </head>
 <body translate="no">
@@ -264,6 +317,7 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
     <div class="links" id="navLinks">
       <a href="#tentang" onclick="closeNav()" data-t="nAbout">Tentang</a>
       <a href="#program" onclick="closeNav()" data-t="nProg">Program</a>
+      <a href="#biaya" onclick="closeNav()" data-t="nCost">Biaya</a>
       <a href="#alur" onclick="closeNav()" data-t="nFlow">Alur Belajar</a>
       <a href="#berita" onclick="closeNav()" data-t="nNews">Kabar</a>
       <a href="#mitra" onclick="closeNav()" data-t="nPartner">Mitra</a>
@@ -382,6 +436,25 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
   </div>
 </section>
 
+<section class="w" id="biaya">
+  <h2 data-t="feeTitle">Bisa ikut dari mana saja</h2>
+  <p class="sub" data-t="feeSub">Mau mulai dari nol, sudah punya JFT, atau sudah punya SSW, semuanya bisa. Biaya menyesuaikan kemampuan yang sudah kamu miliki.</p>
+  <div class="brochure">
+    <article class="bp b1"><div class="bub"><small data-t="feeL">Biaya</small><b><i>Rp</i> 3.500.000</b></div><span class="bk" lang="ja" aria-hidden="true">初</span><span class="bn" data-t="jl1">Jalur 1</span>
+      <h3 data-t="f1h">Mulai dari nol</h3><p data-t="f1p">Belum punya JFT maupun SSW? Tetap bisa ikut dan belajar dari dasar.</p>
+      <ul class="bl"><li data-t="c1a">Belum punya JFT</li><li data-t="c1b">Belum punya SSW</li><li data-t="c1c">Belajar dari dasar</li></ul>
+      <a href="formulir.html" class="bb" data-t="nForm">Isi Formulir</a></article>
+    <article class="bp b2"><div class="bub"><small data-t="feeL">Biaya</small><b><i>Rp</i> 2.950.000</b></div><span class="bk" lang="ja" aria-hidden="true">合</span><span class="bn" data-t="jl2">Jalur 2</span>
+      <h3 data-t="f2h">Sudah punya JFT</h3><p data-t="f2p">Sudah lulus JFT dan ingin ikut jalur SSW.</p>
+      <ul class="bl"><li data-t="c2a">Sudah punya JFT</li><li data-t="c2b">Ingin ikut SSW</li></ul>
+      <a href="formulir.html" class="bb" data-t="nForm">Isi Formulir</a></article>
+    <article class="bp b3"><div class="bub"><small data-t="feeL">Biaya</small><b><i>Rp</i> 2.800.000</b></div><span class="bk" lang="ja" aria-hidden="true">技</span><span class="bn" data-t="jl3">Jalur 3</span>
+      <h3 data-t="f3h">Sudah punya SSW</h3><p data-t="f3p">Sudah punya SSW tapi belum punya JFT? Tetap bisa ikut.</p>
+      <ul class="bl"><li data-t="c3a">Sudah punya SSW</li><li data-t="c3b">Belum punya JFT tetap bisa ikut</li></ul>
+      <a href="formulir.html" class="bb" data-t="nForm">Isi Formulir</a></article>
+  </div>
+</section>
+
 <section class="w split" id="alur">
   <h2 data-t="fTitle">Alur belajar</h2>
   <p class="sub" data-t="fSub">Lima langkah dari mendaftar sampai bertemu perusahaan.</p>
@@ -483,7 +556,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeNav();}
 var TITLE_ID = document.title;
 var TITLE_JA = "LPK Andalan Talenta Nexa — 日本語学習・JFT合格・マッチング";
 var JA = {
-  brandSub:"日本語LPK", vmTitle:"ビジョンとミッション動画", vmSub:"私たちの目指す方向と約束を、短い動画でご覧ください。", nAbout:"会社概要", nProg:"プログラム", nFlow:"学習の流れ", nNews:"お知らせ", nPartner:"提携企業", nProc:"手続き", nContact:"お問い合わせ", nForm:"申込フォーム",
+  brandSub:"日本語LPK", jl1:"コース1", jl2:"コース2", jl3:"コース3", c1a:"JFT未取得", c1b:"SSW未取得", c1c:"基礎から学ぶ", c2a:"JFT取得済み", c2b:"SSW参加希望", c3a:"SSW取得済み", c3b:"JFTがなくても参加OK", nCost:"費用", feeTitle:"どこからでも参加OK", feeSub:"ゼロから、JFT取得済み、SSW取得済み、いずれの方も参加できます。費用はお持ちの資格に応じて異なります。", feeL:"費用", f1h:"ゼロから始める", f1p:"JFTもSSWもお持ちでなくても、基礎から学んで参加できます。", f1v:"お問い合わせください", f2h:"JFT取得済み", f2p:"JFTに合格済みで、SSWコースに参加したい方。", f3h:"SSW取得済み", f3p:"SSWはお持ちでJFTがない方も参加できます。", vmTitle:"ビジョンとミッション動画", vmSub:"私たちの目指す方向と約束を、短い動画でご覧ください。", nAbout:"会社概要", nProg:"プログラム", nFlow:"学習の流れ", nNews:"お知らせ", nPartner:"提携企業", nProc:"手続き", nContact:"お問い合わせ", nForm:"申込フォーム",
   h1:"日本語を学び、JFTに合格し、<em>マッチングまでサポート</em>",
   heroP:"LPK Andalan Talenta Nexaは、基礎学習から日本企業との出会いまで、あなたをサポートします。",
   heroB1:"申込フォームに記入", heroB2:"プログラムを見る", eyebrow:"ボヨラリ、中部ジャワ州",
