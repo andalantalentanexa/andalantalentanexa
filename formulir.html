@@ -271,7 +271,7 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
       </div>
 
       <label class="agree"><input type="checkbox" id="setuju" required><span>Dengan ini saya bersedia mengikuti pendidikan dan akan mematuhi segala peraturan serta ketentuan yang berlaku.</span></label>
-      <p class="after">Data dan dokumen kamu disimpan dengan aman di server LPK hanya untuk keperluan pendaftaran. PDF baru terkirim ke WhatsApp setelah kamu sendiri mengirimnya.</p>
+      <p class="after">Data dan dokumen kamu disimpan dengan aman di Google Drive LPK hanya untuk keperluan pendaftaran. PDF baru terkirim ke WhatsApp setelah kamu sendiri mengirimnya.</p>
 
       <p class="formErr" id="formErr" role="alert"></p>
       <button type="submit" class="btn btn-navy" id="makeBtn">Buat PDF</button>
@@ -298,9 +298,11 @@ var WA_NUMBER = "6282162673232";
 var WA_DISPLAY = "0821-6267-3232";
 var KOTA = "Boyolali";
 
-/* Cloudinary: isi dengan data akunmu */
-var CLOUD_NAME = "dok27xp0t";
-var UPLOAD_PRESET = "pendaftaran_siswa";
+/* Google Drive (lewat Google Apps Script).
+   ENDPOINT : URL "Web app" hasil Deploy di Apps Script (berakhiran /exec)
+   SECRET   : harus sama persis dengan CONFIG.SECRET di Code.gs */
+var ENDPOINT = "https://script.google.com/macros/s/AKfycbxjtaB2DODZIafRxPUkpAfsgzaqjh9ZxIiv3-I-JoYQiBDwxEGrWxRocmNTVVKUnt-r/exec";
+var SECRET = "nexa-7Qm2xVd9Lk4RtP8w";
 
 /* ===== LOGO NAVBAR ===== */
 (function(){
@@ -464,16 +466,16 @@ form.addEventListener("submit", async function(e){
     result.classList.add("show");
     result.scrollIntoView({behavior:"smooth", block:"center"});
 
-    /* simpan ke Cloudinary */
+    /* simpan ke Google Drive */
     var cs = document.getElementById("cloudStatus");
-    cs.textContent = "Menyimpan data ke cloud...";
+    cs.textContent = "Menyimpan data ke Google Drive...";
     try{
-      var regId = await saveToCloud(data, pdfBlob);
-      cs.textContent = "Data tersimpan. Kode pendaftaran: " + regId;
+      var regId = await saveToDrive(data, pdfBlob);
+      cs.textContent = "Data tersimpan di Google Drive. Kode pendaftaran: " + regId;
       pdfText += " Kode pendaftaran: " + regId + ".";
     }catch(e2){
       console.error(e2);
-      cs.textContent = "PDF siap, tapi data belum tersimpan di cloud (" + e2.message + "). Kamu tetap bisa kirim PDF ke WhatsApp.";
+      cs.textContent = "PDF siap, tapi data belum tersimpan di Google Drive (" + e2.message + "). Kamu tetap bisa kirim PDF ke WhatsApp.";
     }
   }catch(err){
     console.error(err);
@@ -674,53 +676,44 @@ async function buildPdf(d){
   return doc.output("blob");
 }
 
-/* ===== SIMPAN KE CLOUDINARY ===== */
-function cldUpload(blob, resType, publicId, tags, folder){
-  var fd = new FormData();
-  fd.append("file", blob);
-  fd.append("upload_preset", UPLOAD_PRESET);
-  fd.append("public_id", publicId);
-  fd.append("asset_folder", folder);
-  fd.append("tags", tags);
-  return fetch("https://api.cloudinary.com/v1_1/" + CLOUD_NAME + "/" + resType + "/upload", {method:"POST", body:fd})
-    .then(function(r){
-      return r.json().then(function(j){
-        if(!r.ok) throw new Error((j.error && j.error.message) || "Upload gagal");
-        return j;
-      });
-    });
+/* ===== SIMPAN KE GOOGLE DRIVE (Google Apps Script) ===== */
+function blobToBase64(blob){
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onload = function(){ resolve(String(r.result).split(",")[1]); };
+    r.onerror = function(){ reject(new Error("Gagal membaca file")); };
+    r.readAsDataURL(blob);
+  });
 }
 
-function dataUrlToBlob(u){ return fetch(u).then(function(r){ return r.blob(); }); }
+async function saveToDrive(d, pdfBlob){
+  if(!ENDPOINT || ENDPOINT.indexOf("GANTI_") === 0) throw new Error("Google Drive belum dihubungkan");
 
-async function saveToCloud(d, pdfBlob){
-  if(!CLOUD_NAME || CLOUD_NAME.indexOf("ISI_") === 0) throw new Error("Cloudinary belum diatur");
   var now = new Date();
   var pad = function(n){ return String(n).padStart(2,"0"); };
   var stamp = now.getFullYear() + pad(now.getMonth()+1) + pad(now.getDate()) + "-" + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
   var regId = slug(d.nama) + "-" + stamp;
-  var folder = "pendaftaran/" + regId;
-  var tags = ["pendaftaran", "program-" + slug(d.program).toLowerCase()].join(",");
 
-  var files = {};
-  var names = {ktp:"1-KTP-KK", ijazah:"2-IJAZAH", foto:"3-PAS-FOTO"};
-  for(var k in names){
-    var b = await dataUrlToBlob(docs[k].data);
-    var r = await cldUpload(b, "image", folder + "/" + names[k], tags, folder);
-    files[k] = r.secure_url;
-  }
-  var rp = await cldUpload(pdfBlob, "raw", folder + "/FORMULIR-" + slug(d.nama) + ".pdf", tags, folder);
-  files.pdf = rp.secure_url;
-
-  var json = {
-    id: regId,
-    tanggalDaftar: now.toISOString(),
-    data: d,
-    file: files
+  /* foto sudah berupa JPEG hasil kompresi, PDF dikirim apa adanya */
+  var files = {
+    ktp:    {name:"1-KTP-KK.jpg",   type:"image/jpeg", data: docs.ktp.data.split(",")[1]},
+    ijazah: {name:"2-IJAZAH.jpg",   type:"image/jpeg", data: docs.ijazah.data.split(",")[1]},
+    foto:   {name:"3-PAS-FOTO.jpg", type:"image/jpeg", data: docs.foto.data.split(",")[1]},
+    pdf:    {name:"FORMULIR-" + slug(d.nama) + ".pdf", type:"application/pdf", data: await blobToBase64(pdfBlob)}
   };
-  var jb = new Blob([JSON.stringify(json, null, 2)], {type:"application/json"});
-  await cldUpload(jb, "raw", folder + "/data.json", tags, folder);
-  return regId;
+
+  /* text/plain supaya tidak memicu preflight CORS di Apps Script */
+  var res = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=utf-8"},
+    body: JSON.stringify({secret: SECRET, regId: regId, fields: d, files: files})
+  });
+  var raw = await res.text();
+  var out;
+  try{ out = JSON.parse(raw); }
+  catch(_){ throw new Error("Server tidak membalas dengan benar. Cek pengaturan Deploy Apps Script"); }
+  if(!out.ok) throw new Error(out.error || "Server menolak data");
+  return out.id || regId;
 }
 
 /* ===== KIRIM / UNDUH ===== */
