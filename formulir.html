@@ -187,13 +187,13 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
   <aside class="side">
     <p class="crumb"><a href="index.html">Beranda</a> / Formulir Pendaftaran</p>
     <h1>Formulir Pendaftaran Siswa</h1>
-    <p>Lengkapi data dengan benar dan sesuai dokumen resmi. Setelah selesai, formulir dijadikan PDF lalu kamu kirim ke WhatsApp admin kami.</p>
+    <p>Lengkapi data dengan benar dan sesuai dokumen resmi. Setelah selesai, klik Kirim Pendaftaran.</p>
 
     <h2>Alur pendaftaran</h2>
     <ol class="flow">
       <li>Isi identitas siswa dan orang tua atau wali</li>
       <li>Unggah foto KTP, ijazah, dan pas foto</li>
-      <li>Klik Buat PDF, lalu Kirim ke WhatsApp</li>
+      <li>Klik Kirim Pendaftaran dan tunggu keterangan berhasil</li>
       <li>Tim kami menghubungi kamu untuk langkah berikutnya</li>
     </ol>
 
@@ -203,7 +203,7 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
     </p>
   </aside>
 
-  <form id="regForm" novalidate>
+  <form id="regForm" method="post" novalidate>
     <section class="fsec">
       <span class="step-no">01</span>
       <h2>Identitas Siswa</h2>
@@ -271,21 +271,21 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
       </div>
 
       <label class="agree"><input type="checkbox" id="setuju" required><span>Dengan ini saya bersedia mengikuti pendidikan dan akan mematuhi segala peraturan serta ketentuan yang berlaku.</span></label>
-      <p class="after">Data dan dokumen kamu disimpan dengan aman di Google Drive LPK hanya untuk keperluan pendaftaran. PDF baru terkirim ke WhatsApp setelah kamu sendiri mengirimnya.</p>
+      <p class="after">Data dan dokumen kamu disimpan dengan aman di Google Drive LPK hanya untuk keperluan pendaftaran.</p>
 
       <p class="formErr" id="formErr" role="alert"></p>
-      <button type="submit" class="btn btn-navy" id="makeBtn">Buat PDF</button>
+      <button type="submit" class="btn btn-navy" id="makeBtn">Kirim Pendaftaran</button>
     </section>
 
     <section class="result" id="result" aria-live="polite">
-      <h3>PDF kamu sudah siap</h3>
-      <p id="resultName"></p>
+      <h3 id="resultTitle">Sedang mengirim...</h3>
+      <p id="resultName" hidden></p>
       <p class="tip" id="cloudStatus" style="margin-bottom:16px"></p>
-      <div class="acts">
+      <div class="acts" style="display:none">
         <button type="button" class="btn btn-white" id="sendBtn">Kirim ke WhatsApp</button>
         <button type="button" class="btn btn-ghost" id="dlBtn">Unduh PDF</button>
       </div>
-      <p class="tip">Di HP: pilih WhatsApp di menu yang muncul, lalu pilih kontak admin (0821 6267 3232). Di komputer: PDF terunduh dan WhatsApp terbuka, lalu lampirkan PDF lewat ikon klip.</p>
+      <p class="tip" hidden>Di HP: pilih WhatsApp di menu yang muncul, lalu pilih kontak admin (0821 6267 3232). Di komputer: PDF terunduh dan WhatsApp terbuka, lalu lampirkan PDF lewat ikon klip.</p>
     </section>
   </form>
 </main>
@@ -456,7 +456,9 @@ form.addEventListener("submit", async function(e){
   };
 
   var btn = document.getElementById("makeBtn");
-  btn.disabled = true; btn.textContent = "Membuat PDF...";
+  btn.disabled = true; btn.textContent = "Mengirim...";
+  var judul = document.getElementById("resultTitle"), acts = document.querySelector("#result .acts"), tip = document.querySelector("#result .acts + .tip");
+  judul.textContent = "Sedang mengirim..."; acts.style.display = "none"; tip.hidden = true;
   try{
     pdfBlob = await buildPdf(data);
     pdfName = "FORM PENDAFTARAN- " + data.nama.replace(/[\\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim() + ".pdf";
@@ -471,10 +473,12 @@ form.addEventListener("submit", async function(e){
     cs.textContent = "Menyimpan data ke Google Drive...";
     try{
       var regId = await saveToDrive(data, pdfBlob);
-      cs.textContent = "Data tersimpan di Google Drive. Kode pendaftaran: " + regId;
+      judul.textContent = "✔ Pendaftaran Berhasil Dikirim!";
+      cs.textContent = "Data dan dokumen kamu sudah kami terima. Kode pendaftaran: " + regId;
       pdfText += " Kode pendaftaran: " + regId + ".";
     }catch(e2){
       console.error(e2);
+      judul.textContent = "Pendaftaran belum terkirim"; acts.style.display = "flex"; tip.hidden = false;
       cs.textContent = "PDF siap, tapi data belum tersimpan di Google Drive (" + e2.message + "). Kamu tetap bisa kirim PDF ke WhatsApp.";
     }
   }catch(err){
@@ -482,7 +486,7 @@ form.addEventListener("submit", async function(e){
     formErr.textContent = "PDF gagal dibuat. Coba lagi, atau gunakan foto dengan ukuran lebih kecil.";
     formErr.classList.add("show");
   }finally{
-    btn.disabled = false; btn.textContent = "Buat PDF";
+    btn.disabled = false; btn.textContent = "Kirim Pendaftaran";
   }
 });
 
