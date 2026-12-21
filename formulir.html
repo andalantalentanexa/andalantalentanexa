@@ -10,11 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-/* ===== LOGO =====
-   TEMPEL kode base64 logo asli kamu di antara tanda kutip di bawah ini
-   (ambil dari file formulir.html lama: NAV_LOGO_DATA dan PDF_LOGO_DATA).
-   Kalau dikosongkan, dipakai file logo.png di folder yang sama,
-   dan kalau tidak ada, dipakai logo huruf N bawaan. */
+/* ===== LOGO (boleh diisi base64 logo asli) ===== */
 var LOGO_DATA = "";
 var NAV_LOGO_DATA = "";
 var PDF_LOGO_DATA = "";
@@ -33,7 +29,6 @@ body{font-family:"Plus Jakarta Sans","Segoe UI",sans-serif;background:var(--whit
 a{color:inherit;}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
 
-/* NAVBAR */
 #navbar{position:sticky;top:0;z-index:999;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);}
 .navbar-inner{max-width:1160px;margin:0 auto;min-height:72px;padding:8px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0;}
@@ -53,9 +48,7 @@ a{color:inherit;}
 .burger-btn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
 .nav-overlay{display:none;position:fixed;inset:0;background:rgba(0,42,77,.5);z-index:998;}
 .nav-overlay.show{display:block;}
-@media(min-width:861px) and (max-width:1060px){
-  .nav-links a{padding:10px 11px;font-size:.88rem;}
-}
+@media(min-width:861px) and (max-width:1060px){.nav-links a{padding:10px 11px;font-size:.88rem;}}
 @media(max-width:860px){
   .burger-btn{display:flex;}
   .nav-links{position:fixed;top:0;right:0;height:100vh;width:min(82vw,330px);background:#fff;flex-direction:column;align-items:stretch;gap:8px;padding:88px 20px 24px;transform:translateX(100%);transition:transform .28s ease;z-index:1000;overflow-y:auto;box-shadow:-10px 0 30px rgba(0,42,77,.25);}
@@ -76,7 +69,6 @@ a{color:inherit;}
 .btn-navy:hover{background:var(--teal);}
 .btn[disabled]{opacity:.6;cursor:wait;}
 
-/* HALAMAN FORMULIR */
 .page{max-width:1160px;margin:0 auto;padding:64px 22px 0;display:grid;grid-template-columns:.7fr 1.3fr;gap:64px;align-items:start;}
 .crumb{font-size:.85rem;color:var(--soft);margin-bottom:14px;}
 .crumb a{text-decoration:none;border-bottom:1.5px solid var(--teal);}
@@ -97,12 +89,12 @@ a{color:inherit;}
 .fsec h2{font-weight:800;font-size:1.45rem;line-height:1.3;margin-bottom:4px;}
 .fsec .note{color:var(--soft);font-size:.93rem;margin-bottom:22px;}
 .step-no{font-weight:800;font-size:.85rem;color:var(--teal);margin-bottom:4px;display:block;}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 18px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
 .field{display:flex;flex-direction:column;gap:6px;}
 .field.full{grid-column:1 / -1;}
-.field label,.field .lbl{font-weight:700;font-size:.9rem;}
-.field label i,.field .lbl i{color:var(--err);font-style:normal;}
-.field input,.field select,.field textarea{font-family:inherit;font-size:1rem;color:var(--navy);width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:border-color .15s;}
+.field label{font-weight:700;font-size:.9rem;}
+.field label i{color:var(--err);font-style:normal;}
+.field input,.field select,.field textarea{font-family:inherit;font-size:1rem;color:var(--navy);width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;background:#fff;}
 .field textarea{min-height:92px;resize:vertical;}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(31,103,127,.18);}
 .field .same{display:flex;gap:10px;align-items:center;font-size:.88rem;color:var(--soft);font-weight:500;}
@@ -110,22 +102,20 @@ a{color:inherit;}
 #nama{text-transform:uppercase;}
 @media(max-width:620px){.grid2{grid-template-columns:1fr;}}
 
-/* PILIHAN PROGRAM */
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 .opt{position:relative;}
 .opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;}
-.opt .card{display:block;height:100%;border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 16px;transition:.15s;}
+.opt .card{display:block;height:100%;border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 16px;}
 .opt .card b{display:block;font-weight:800;margin-bottom:4px;}
 .opt .card span{display:block;font-size:.88rem;color:var(--soft);}
 .opt input:checked + .card{border-color:var(--navy);background:var(--tint);box-shadow:inset 0 0 0 1px var(--navy);}
 .opt input:focus-visible + .card{outline:3px solid var(--teal);outline-offset:2px;}
 @media(max-width:620px){.opts{grid-template-columns:1fr;}}
 
-/* UNGGAH DOKUMEN */
 .ups{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
 .up{position:relative;}
 .up input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}
-.up-box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:170px;padding:14px;border:1.5px dashed #aab4bf;border-radius:14px;cursor:pointer;transition:.15s;overflow:hidden;}
+.up-box{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:170px;padding:14px;border:1.5px dashed #aab4bf;border-radius:14px;cursor:pointer;overflow:hidden;}
 .up-box:hover,.up input:focus-visible + .up-box{border-color:var(--teal);background:var(--tint);}
 .up-box b{font-weight:800;font-size:.95rem;}
 .up-box small{font-size:.8rem;color:var(--soft);word-break:break-all;}
@@ -141,17 +131,13 @@ a{color:inherit;}
 .formErr{display:none;margin:0 0 16px;padding:14px 16px;border-radius:12px;background:#fdeceb;color:var(--err);font-weight:700;font-size:.92rem;}
 .formErr.show{display:block;}
 
-/* HASIL PDF */
 .result{display:none;margin-top:30px;background:var(--navy);color:#fff;border-radius:24px;padding:34px 32px;}
 .result.show{display:block;}
 .result h3{font-weight:800;font-size:1.4rem;line-height:1.25;margin-bottom:8px;}
-.result p{color:#b9cde0;font-size:.95rem;margin-bottom:20px;max-width:520px;}
-.result .acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;}
+.result p{color:#b9cde0;font-size:.95rem;max-width:520px;}
+.result .acts{display:none;gap:12px;flex-wrap:wrap;margin-top:18px;}
 .result .btn-white{background:#fff;color:var(--navy);}
-.result .btn-white:hover{background:#dfe9f0;}
 .result .btn-ghost{background:transparent;border-color:#6f8aa3;color:#fff;}
-.result .btn-ghost:hover{background:#fff;color:var(--navy);}
-.result .tip{font-size:.85rem;color:#b9cde0;margin:0;}
 
 footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padding:30px 20px;border-top:1px solid var(--line);}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
@@ -165,11 +151,7 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
       <img id="navLogo" src="images/LOGO%20NEXA-NO%20BACKGROUND.png" alt="Logo Andalan Talenta Nexa" onerror="this.onerror=null;this.src=LOGO_FALLBACK">
       <span class="brand-text"><b>Andalan Talenta Nexa</b><span>LPK Bahasa Jepang</span></span>
     </a>
-
-    <button class="burger-btn" id="burgerBtn" type="button" aria-label="Buka menu" aria-expanded="false" onclick="toggleMobileNav()">
-      <span></span><span></span><span></span>
-    </button>
-
+    <button class="burger-btn" id="burgerBtn" type="button" aria-label="Buka menu" aria-expanded="false" onclick="toggleMobileNav()"><span></span><span></span><span></span></button>
     <div class="nav-links" id="navLinks">
       <a href="index.html#beranda">Beranda</a>
       <a href="index.html#tentang">Tentang</a>
@@ -187,16 +169,14 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
   <aside class="side">
     <p class="crumb"><a href="index.html">Beranda</a> / Formulir Pendaftaran</p>
     <h1>Formulir Pendaftaran Siswa</h1>
-    <p>Lengkapi data dengan benar dan sesuai dokumen resmi. Setelah selesai, formulir dijadikan PDF lalu kamu kirim ke WhatsApp admin kami.</p>
-
+    <p>Lengkapi data dengan benar dan sesuai dokumen resmi, lalu klik Kirim Pendaftaran.</p>
     <h2>Alur pendaftaran</h2>
     <ol class="flow">
       <li>Isi identitas siswa dan orang tua atau wali</li>
       <li>Unggah foto KTP, ijazah, dan pas foto</li>
-      <li>Klik Buat PDF, lalu Kirim ke WhatsApp</li>
+      <li>Klik Kirim Pendaftaran dan tunggu keterangan berhasil</li>
       <li>Tim kami menghubungi kamu untuk langkah berikutnya</li>
     </ol>
-
     <p class="help"><b>Butuh bantuan?</b><br>
       WhatsApp: <a href="https://wa.me/6282162673232">0821 6267 3232</a><br>
       Email: <a href="mailto:andalantalentanexa@gmail.com">andalantalentanexa@gmail.com</a>
@@ -251,7 +231,7 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
     <section class="fsec alt">
       <span class="step-no">04</span>
       <h2>Unggah Dokumen</h2>
-      <p class="note">Format foto JPG atau PNG. Ukuran foto akan dikecilkan otomatis agar PDF tidak terlalu besar. Setiap dokumen dimasukkan ke lampiran PDF, satu dokumen satu halaman.</p>
+      <p class="note">Format foto JPG atau PNG. Ukuran foto akan dikecilkan otomatis.</p>
       <div class="ups">
         <div class="up" data-key="ktp">
           <input type="file" id="f-ktp" accept="image/png,image/jpeg">
@@ -269,480 +249,21 @@ footer{margin-top:96px;text-align:center;color:var(--soft);font-size:.85rem;padd
           <p class="err" aria-live="polite"></p>
         </div>
       </div>
-
       <label class="agree"><input type="checkbox" id="setuju" required><span>Dengan ini saya bersedia mengikuti pendidikan dan akan mematuhi segala peraturan serta ketentuan yang berlaku.</span></label>
-      <p class="after">Data dan dokumen kamu disimpan dengan aman di Google Drive LPK hanya untuk keperluan pendaftaran. PDF baru terkirim ke WhatsApp setelah kamu sendiri mengirimnya.</p>
-
+      <p class="after">Data dan dokumen kamu disimpan di Google Drive LPK hanya untuk keperluan pendaftaran.</p>
       <p class="formErr" id="formErr" role="alert"></p>
-      <button type="submit" class="btn btn-navy" id="makeBtn">Buat PDF</button>
+      <button type="submit" class="btn btn-navy" id="makeBtn">Kirim Pendaftaran</button>
     </section>
 
     <section class="result" id="result" aria-live="polite">
-      <h3>PDF kamu sudah siap</h3>
-      <p id="resultName"></p>
-      <p class="tip" id="cloudStatus" style="margin-bottom:16px"></p>
-      <div class="acts">
+      <h3 id="resultTitle">Sedang mengirim...</h3>
+      <p id="cloudStatus"></p>
+      <div class="acts" id="backup">
         <button type="button" class="btn btn-white" id="sendBtn">Kirim ke WhatsApp</button>
         <button type="button" class="btn btn-ghost" id="dlBtn">Unduh PDF</button>
       </div>
-      <p class="tip">Di HP: pilih WhatsApp di menu yang muncul, lalu pilih kontak admin (0821 6267 3232). Di komputer: PDF terunduh dan WhatsApp terbuka, lalu lampirkan PDF lewat ikon klip.</p>
     </section>
   </form>
 </main>
 
 <footer>© LPK Andalan Talenta Nexa</footer>
-
-<script>
-/* ===== PENGATURAN ===== */
-var WA_NUMBER = "6282162673232";
-var WA_DISPLAY = "0821-6267-3232";
-var KOTA = "Boyolali";
-
-/* Google Drive (lewat Google Apps Script).
-   ENDPOINT : URL "Web app" hasil Deploy di Apps Script (berakhiran /exec)
-   SECRET   : harus sama persis dengan CONFIG.SECRET di Code.gs */
-var ENDPOINT = "https://script.google.com/macros/s/AKfycbzzlKHXt6I2OtEJG0eYyHAdGqbgZoXpBwq63cripe7hhIhnGwawac0zWI5SthBu4cnT/exec";
-var SECRET = "nexa-7Qm2xVd9Lk4RtP8w";
-
-/* ===== LOGO NAVBAR ===== */
-(function(){
-  var src = NAV_LOGO_DATA || LOGO_DATA;
-  if(src) document.getElementById("navLogo").src = src;
-})();
-
-/* ===== NAVBAR ===== */
-function toggleMobileNav(){
-  var nav=document.getElementById("navLinks"),btn=document.getElementById("burgerBtn"),ov=document.getElementById("navOverlay");
-  if(nav.classList.contains("mobileOpen")){closeMobileNav();return;}
-  nav.classList.add("mobileOpen");btn.classList.add("open");btn.setAttribute("aria-expanded","true");
-  ov.classList.add("show");document.body.style.overflow="hidden";
-}
-function closeMobileNav(){
-  document.getElementById("navLinks").classList.remove("mobileOpen");
-  var btn=document.getElementById("burgerBtn");
-  btn.classList.remove("open");btn.setAttribute("aria-expanded","false");
-  document.getElementById("navOverlay").classList.remove("show");
-  document.body.style.overflow="";
-}
-window.addEventListener("resize",function(){if(window.innerWidth>860){closeMobileNav();}});
-
-/* ===== UNGGAH FOTO ===== */
-var docs = {ktp:null, ijazah:null, foto:null};
-var docLabel = {ktp:"KTP / KK", ijazah:"Ijazah Terakhir", foto:"Pas Foto Terbaru"};
-var MAX_BYTES = 15 * 1024 * 1024;
-
-function compressImage(file){
-  return new Promise(function(resolve, reject){
-    var reader = new FileReader();
-    reader.onerror = reject;
-    reader.onload = function(){
-      var im = new Image();
-      im.onerror = reject;
-      im.onload = function(){
-        var max = 1400, w = im.naturalWidth, h = im.naturalHeight;
-        var s = Math.min(1, max / Math.max(w, h));
-        w = Math.round(w * s); h = Math.round(h * s);
-        var c = document.createElement("canvas");
-        c.width = w; c.height = h;
-        var ctx = c.getContext("2d");
-        ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(im, 0, 0, w, h);
-        resolve({data: c.toDataURL("image/jpeg", 0.75), w: w, h: h});
-      };
-      im.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-
-document.querySelectorAll(".up input").forEach(function(inp){
-  inp.addEventListener("change", async function(){
-    var box = inp.closest(".up"), key = box.dataset.key;
-    var err = box.querySelector(".err"), hint = box.querySelector(".hint"), thumb = box.querySelector(".thumb");
-    err.textContent = "";
-    var file = inp.files[0];
-    if(!file){ docs[key] = null; box.classList.remove("has"); hint.textContent = "Klik untuk unggah"; return; }
-    if(["image/jpeg","image/png"].indexOf(file.type) === -1){
-      docs[key] = null; box.classList.remove("has"); inp.value = "";
-      err.textContent = "Format harus JPG atau PNG."; return;
-    }
-    if(file.size > MAX_BYTES){
-      docs[key] = null; box.classList.remove("has"); inp.value = "";
-      err.textContent = "Ukuran file terlalu besar (maks. 15 MB)."; return;
-    }
-    try{
-      var img = await compressImage(file);
-      docs[key] = img;
-      thumb.src = img.data;
-      hint.textContent = file.name;
-      box.classList.add("has");
-    }catch(e){
-      docs[key] = null; box.classList.remove("has"); inp.value = "";
-      err.textContent = "Foto tidak bisa dibaca. Coba foto lain.";
-    }
-    hideResult();
-  });
-});
-
-/* ===== FORM ===== */
-var form = document.getElementById("regForm");
-var formErr = document.getElementById("formErr");
-var result = document.getElementById("result");
-var pdfBlob = null, pdfName = "", pdfText = "";
-
-document.getElementById("tglLahir").max = new Date().toISOString().split("T")[0];
-
-function hideResult(){ result.classList.remove("show"); }
-form.addEventListener("input", hideResult);
-
-/* alamat orang tua sama dengan alamat siswa */
-var sameAddr = document.getElementById("sameAddr");
-var alamat = document.getElementById("alamat");
-var alamatOrtu = document.getElementById("alamatOrtu");
-function syncAddr(){ if(sameAddr.checked){ alamatOrtu.value = alamat.value; } }
-sameAddr.addEventListener("change", function(){
-  alamatOrtu.readOnly = sameAddr.checked;
-  syncAddr();
-});
-alamat.addEventListener("input", syncAddr);
-
-var BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
-function formatTanggal(iso){
-  if(!iso) return "-";
-  var p = iso.split("-");
-  return parseInt(p[2],10) + " " + BULAN[parseInt(p[1],10)-1] + " " + p[0];
-}
-function slug(s){ return s.toUpperCase().replace(/[^A-Z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "PENDAFTAR"; }
-
-form.addEventListener("submit", async function(e){
-  e.preventDefault();
-  formErr.classList.remove("show");
-
-  if(!form.checkValidity()){
-    form.reportValidity();
-    return;
-  }
-  var missing = Object.keys(docs).filter(function(k){ return !docs[k]; });
-  if(missing.length){
-    missing.forEach(function(k){
-      document.querySelector('.up[data-key="'+k+'"] .err').textContent = "Dokumen ini belum diunggah.";
-    });
-    formErr.textContent = "Unggah semua dokumen dulu: " + missing.map(function(k){return docLabel[k];}).join(", ") + ".";
-    formErr.classList.add("show");
-    document.querySelector('.up[data-key="'+missing[0]+'"]').scrollIntoView({behavior:"smooth", block:"center"});
-    return;
-  }
-  if(typeof window.jspdf === "undefined"){
-    formErr.textContent = "Pembuat PDF belum termuat. Cek koneksi internet lalu muat ulang halaman.";
-    formErr.classList.add("show");
-    return;
-  }
-
-  var fd = new FormData(form);
-  var data = {
-    nama: fd.get("nama").trim().toUpperCase(),
-    ttl: fd.get("tmpLahir").trim() + ", " + formatTanggal(fd.get("tglLahir")),
-    jk: fd.get("jk"),
-    alamat: fd.get("alamat").trim(),
-    wa: fd.get("wa").trim(),
-    email: fd.get("email").trim(),
-    agama: fd.get("agama"),
-    pend: fd.get("pend"),
-    program: fd.get("program"),
-    namaOrtu: fd.get("namaOrtu").trim(),
-    kerjaOrtu: fd.get("kerjaOrtu").trim(),
-    alamatOrtu: fd.get("alamatOrtu").trim(),
-    hpOrtu: fd.get("hpOrtu").trim()
-  };
-
-  var btn = document.getElementById("makeBtn");
-  btn.disabled = true; btn.textContent = "Membuat PDF...";
-  try{
-    pdfBlob = await buildPdf(data);
-    pdfName = "FORM PENDAFTARAN- " + data.nama.replace(/[\\\/:*?"<>|]+/g," ").replace(/\s+/g," ").trim() + ".pdf";
-    pdfText = "Halo Admin LPK Andalan Talenta Nexa, saya " + data.nama +
-      " ingin mendaftar program \"" + data.program + "\". Berikut formulir pendaftaran siswa saya dalam bentuk PDF.";
-    document.getElementById("resultName").textContent = pdfName + " (" + Math.max(1, Math.round(pdfBlob.size/1024)) + " KB)";
-    result.classList.add("show");
-    result.scrollIntoView({behavior:"smooth", block:"center"});
-
-    /* simpan ke Google Drive */
-    var cs = document.getElementById("cloudStatus");
-    cs.textContent = "Menyimpan data ke Google Drive...";
-    try{
-      var regId = await saveToDrive(data, pdfBlob);
-      cs.textContent = "Data tersimpan di Google Drive. Kode pendaftaran: " + regId;
-      pdfText += " Kode pendaftaran: " + regId + ".";
-    }catch(e2){
-      console.error(e2);
-      cs.textContent = "PDF siap, tapi data belum tersimpan di Google Drive (" + e2.message + "). Kamu tetap bisa kirim PDF ke WhatsApp.";
-    }
-  }catch(err){
-    console.error(err);
-    formErr.textContent = "PDF gagal dibuat. Coba lagi, atau gunakan foto dengan ukuran lebih kecil.";
-    formErr.classList.add("show");
-  }finally{
-    btn.disabled = false; btn.textContent = "Buat PDF";
-  }
-});
-
-/* ===== PEMBUAT PDF ===== */
-/* Memuat satu sumber gambar. Hasilnya PNG data URL (sudah dipotong rapi) atau null kalau gagal.
-   Pemotongan margin memakai transparansi (alpha), jadi bagian logo yang putih atau terang tidak ikut terpotong.
-   Kalau gambar tidak punya transparansi sama sekali, dipakai deteksi putih murni (>= 252) sebagai cadangan. */
-function tryLoadImage(src){
-  return new Promise(function(resolve){
-    var im = new Image();
-    im.onload = function(){
-      try{
-        var w = im.naturalWidth || 300, h = im.naturalHeight || 300;
-
-        /* 1. gambar di canvas transparan untuk mendeteksi batas logo */
-        var c0 = document.createElement("canvas");
-        c0.width = w; c0.height = h;
-        var ctx0 = c0.getContext("2d");
-        ctx0.drawImage(im, 0, 0, w, h);
-        var px = ctx0.getImageData(0, 0, w, h).data;
-
-        /* cek apakah ada piksel transparan */
-        var hasAlpha = false;
-        for(var k = 3; k < px.length; k += 4){
-          if(px[k] < 250){ hasAlpha = true; break; }
-        }
-
-        var x0 = w, y0 = h, x1 = 0, y1 = 0;
-        for(var yy = 0; yy < h; yy++){
-          for(var xx = 0; xx < w; xx++){
-            var i = (yy * w + xx) * 4;
-            var isContent = hasAlpha
-              ? px[i+3] > 10
-              : (px[i] < 252 || px[i+1] < 252 || px[i+2] < 252);
-            if(isContent){
-              if(xx < x0) x0 = xx;
-              if(xx > x1) x1 = xx;
-              if(yy < y0) y0 = yy;
-              if(yy > y1) y1 = yy;
-            }
-          }
-        }
-        if(x1 <= x0 || y1 <= y0){ x0 = 0; y0 = 0; x1 = w - 1; y1 = h - 1; }
-
-        var pad = 6;
-        x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad);
-        x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
-        var cw = x1 - x0 + 1, ch = y1 - y0 + 1;
-
-        /* 2. hasil akhir: potongan logo di atas latar putih */
-        var c2 = document.createElement("canvas");
-        c2.width = cw; c2.height = ch;
-        var ctx2 = c2.getContext("2d");
-        ctx2.fillStyle = "#fff"; ctx2.fillRect(0, 0, cw, ch);
-        ctx2.drawImage(c0, x0, y0, cw, ch, 0, 0, cw, ch);
-        resolve({data: c2.toDataURL("image/png"), w: cw, h: ch});
-      }catch(e){ resolve(null); }
-    };
-    im.onerror = function(){ resolve(null); };
-    im.src = src;
-  });
-}
-
-/* Urutan: PDF_LOGO_DATA, LOGO_DATA, logo.png, file logo di folder images, lalu logo bawaan. Logo di PDF selalu terisi. */
-async function loadLogo(){
-  var sources = [];
-  if(PDF_LOGO_DATA) sources.push(PDF_LOGO_DATA);
-  if(LOGO_DATA) sources.push(LOGO_DATA);
-  sources.push("logo.png");
-  sources.push("images/LOGO%20NEXA-NO%20BACKGROUND.png");
-  sources.push(LOGO_FALLBACK);
-  for(var i = 0; i < sources.length; i++){
-    var r = await tryLoadImage(sources[i]);
-    if(r) return r;
-  }
-  return null;
-}
-
-function fitBox(w, h, maxW, maxH){
-  var r = Math.min(maxW / w, maxH / h);
-  return {w: w * r, h: h * r};
-}
-
-async function buildPdf(d){
-  var jsPDF = window.jspdf.jsPDF;
-  var doc = new jsPDF({unit:"mm", format:"a4"});
-  var M = 20, PW = 210, RIGHT = PW - M;
-  var logo = await loadLogo();
-
-  doc.setTextColor(0,0,0);
-
-  /* KOP SURAT */
-  var tx = M;
-  if(logo){
-    /* logo dimuat dalam kotak maks 40 x 26 mm tanpa distorsi */
-    var box = fitBox(logo.w, logo.h, 40, 26);
-    var lw = box.w, lh = box.h;
-    var LOGO_OFFSET = 9; /* geser logo ke kanan (mm). Naikkan angka ini kalau mau lebih ke kanan */
-    doc.addImage(logo.data, "PNG", M + LOGO_OFFSET, 12 + (26 - lh) / 2, lw, lh);
-    tx = M + lw + 4;
-  }
-  var cx = (tx + RIGHT) / 2;
-  doc.setFont("times","bold"); doc.setFontSize(14);
-  doc.text("LEMBAGA PELATIHAN KERJA", cx, 20, {align:"center"});
-  doc.setFontSize(15);
-  doc.text("ANDALAN TALENTA NEXA", cx, 26.5, {align:"center"});
-  doc.setFont("times","normal"); doc.setFontSize(8.5);
-  doc.text("Sanggrahan, Donohudan, Kec. Ngemplak, Kab. Boyolali, Jawa Tengah", cx, 31.5, {align:"center"});
-  doc.text("Kode Pos 57375 HP " + WA_DISPLAY, cx, 35.5, {align:"center"});
-  doc.setLineWidth(0.9); doc.setDrawColor(0,0,0);
-  doc.line(M, 40, RIGHT, 40);
-
-  /* JUDUL */
-  doc.setFont("times","bold"); doc.setFontSize(11);
-  doc.text("FORMULIR PENDAFTARAN SISWA", PW / 2, 51, {align:"center"});
-
-  /* DAFTAR ISIAN */
-  var NUM_X = M + 3, LAB_X = M + 10, COL_X = M + 62, VAL_X = M + 66, VAL_W = RIGHT - VAL_X;
-  function heading(t, y){
-    doc.setFont("times","bold"); doc.setFontSize(10.5);
-    doc.text(t, M, y);
-    return y + 5.5;
-  }
-  function rows(items, y){
-    doc.setFont("times","normal"); doc.setFontSize(10.5);
-    items.forEach(function(it, i){
-      var lines = doc.splitTextToSize(it[1] || "-", VAL_W);
-      doc.text((i + 1) + ".", NUM_X, y);
-      doc.text(it[0], LAB_X, y);
-      doc.text(":", COL_X, y);
-      doc.text(lines, VAL_X, y);
-      y += lines.length * 4.9 + 1.7;
-    });
-    return y;
-  }
-
-  var y = 64;
-  y = heading("IDENTITAS SISWA", y);
-  y = rows([
-    ["Nama Lengkap", d.nama],
-    ["Tempat / Tanggal Lahir", d.ttl],
-    ["Jenis Kelamin", d.jk],
-    ["Alamat Lengkap", d.alamat],
-    ["No. Telp / HP", d.wa],
-    ["Email", d.email],
-    ["Agama", d.agama],
-    ["Pendidikan Terakhir", d.pend],
-    ["Program Yang Ingin Diikuti", d.program]
-  ], y);
-
-  y += 3;
-  y = heading("IDENTITAS ORANG TUA / WALI", y);
-  y = rows([
-    ["Nama Orang Tua / Wali", d.namaOrtu],
-    ["Pekerjaan", d.kerjaOrtu],
-    ["Alamat Lengkap", d.alamatOrtu],
-    ["No. Telp / HP", d.hpOrtu]
-  ], y);
-
-  /* PERNYATAAN */
-  y += 8;
-  doc.setFont("times","normal"); doc.setFontSize(10.5);
-  var stmt = doc.splitTextToSize("Dengan ini saya bersedia mengikuti pendidikan dan akan mematuhi segala peraturan serta ketentuan yang berlaku.", RIGHT - M);
-  doc.text(stmt, M, y);
-  y += stmt.length * 5 + 16;
-
-  /* TANGGAL DAN NAMA */
-  var now = new Date();
-  var tgl = KOTA + ", " + now.getDate() + " " + BULAN[now.getMonth()] + " " + now.getFullYear();
-  doc.text(tgl, RIGHT, y, {align:"right"});
-  y += 34;
-  doc.text(d.nama, RIGHT, y, {align:"right"});
-
-  /* LAMPIRAN: 1 dokumen = 1 halaman penuh */
-  function attachPage(no, label, img){
-    doc.addPage();
-    doc.setFont("times","bold"); doc.setFontSize(12); doc.setTextColor(0,0,0);
-    doc.text("LAMPIRAN " + no + " : " + label.toUpperCase(), M, 22);
-    doc.setFont("times","normal"); doc.setFontSize(10.5);
-    doc.text("Nama: " + d.nama, RIGHT, 22, {align:"right"});
-    doc.setLineWidth(0.5); doc.setDrawColor(0,0,0);
-    doc.line(M, 26, RIGHT, 26);
-    var maxW = RIGHT - M, maxH = 297 - 32 - 20;
-    var s = fitBox(img.w, img.h, maxW, maxH);
-    doc.addImage(img.data, "JPEG", M + (maxW - s.w) / 2, 32, s.w, s.h);
-  }
-  attachPage(1, docLabel.ktp, docs.ktp);
-  attachPage(2, docLabel.ijazah, docs.ijazah);
-  attachPage(3, docLabel.foto, docs.foto);
-
-  return doc.output("blob");
-}
-
-/* ===== SIMPAN KE GOOGLE DRIVE (Google Apps Script) ===== */
-function blobToBase64(blob){
-  return new Promise(function(resolve, reject){
-    var r = new FileReader();
-    r.onload = function(){ resolve(String(r.result).split(",")[1]); };
-    r.onerror = function(){ reject(new Error("Gagal membaca file")); };
-    r.readAsDataURL(blob);
-  });
-}
-
-async function saveToDrive(d, pdfBlob){
-  if(!ENDPOINT || ENDPOINT.indexOf("GANTI_") === 0) throw new Error("Google Drive belum dihubungkan");
-
-  var now = new Date();
-  var pad = function(n){ return String(n).padStart(2,"0"); };
-  var stamp = now.getFullYear() + pad(now.getMonth()+1) + pad(now.getDate()) + "-" + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds());
-  var regId = slug(d.nama) + "-" + stamp;
-
-  /* foto sudah berupa JPEG hasil kompresi, PDF dikirim apa adanya */
-  var files = {
-    ktp:    {name:"1-KTP-KK.jpg",   type:"image/jpeg", data: docs.ktp.data.split(",")[1]},
-    ijazah: {name:"2-IJAZAH.jpg",   type:"image/jpeg", data: docs.ijazah.data.split(",")[1]},
-    foto:   {name:"3-PAS-FOTO.jpg", type:"image/jpeg", data: docs.foto.data.split(",")[1]},
-    pdf:    {name:"FORMULIR-" + slug(d.nama) + ".pdf", type:"application/pdf", data: await blobToBase64(pdfBlob)}
-  };
-
-  /* text/plain supaya tidak memicu preflight CORS di Apps Script */
-  var res = await fetch(ENDPOINT, {
-    method: "POST",
-    headers: {"Content-Type": "text/plain;charset=utf-8"},
-    body: JSON.stringify({secret: SECRET, regId: regId, fields: d, files: files})
-  });
-  var raw = await res.text();
-  var out;
-  try{ out = JSON.parse(raw); }
-  catch(_){ throw new Error("Server tidak membalas dengan benar. Cek pengaturan Deploy Apps Script"); }
-  if(!out.ok) throw new Error(out.error || "Server menolak data");
-  return out.id || regId;
-}
-
-/* ===== KIRIM / UNDUH ===== */
-function downloadPdf(){
-  var url = URL.createObjectURL(pdfBlob);
-  var a = document.createElement("a");
-  a.href = url; a.download = pdfName;
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-}
-document.getElementById("dlBtn").addEventListener("click", function(){
-  if(pdfBlob) downloadPdf();
-});
-document.getElementById("sendBtn").addEventListener("click", async function(){
-  if(!pdfBlob) return;
-  var waLink = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(pdfText);
-  var file = new File([pdfBlob], pdfName, {type:"application/pdf"});
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{
-      await navigator.share({files:[file], text: pdfText});
-      return;
-    }catch(e){
-      if(e && e.name === "AbortError") return;
-    }
-  }
-  downloadPdf();
-  window.open(waLink, "_blank", "noopener");
-});
-</script>
-
-</body>
-</html>
