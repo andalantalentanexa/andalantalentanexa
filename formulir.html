@@ -473,7 +473,7 @@ form.addEventListener("submit", async function(e){
     cs.textContent = "Menyimpan data ke Google Drive...";
     try{
       var regId = await saveToDrive(data, pdfBlob);
-      judul.textContent = "✔ Pendaftaran Berhasil Dikirim!";
+      judul.textContent = "✔ Pendaftaran Berhasil Dikirim!"; acts.style.display = "flex"; tip.hidden = false;
       cs.textContent = "Data dan dokumen kamu sudah kami terima. Kode pendaftaran: " + regId;
       pdfText += " Kode pendaftaran: " + regId + ".";
     }catch(e2){
